@@ -1,0 +1,1050 @@
+/* =========================================================
+   Opening Vinyl Needle-Drop Curtain & Mini Turntable Player
+   ========================================================= */
+
+#vinyl-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-curtain);
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  height: 100dvh;
+  padding: max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 46%, rgba(28, 22, 17, 0.92) 0%, rgba(10, 12, 17, 0.985) 72%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: opacity 0.75s var(--ease-out-expo), transform 0.8s var(--ease-out-expo), visibility 0.8s;
+}
+
+#vinyl-curtain.is-dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.04);
+}
+
+#vinyl-curtain.is-dismissed * {
+  pointer-events: none !important;
+}
+
+/* ---------------------------------------------------------
+   宽屏暗房台灯体积光 & 声波同心环
+   --------------------------------------------------------- */
+.curtain-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.curtain-lamp-glow {
+  position: absolute;
+  inset: -18%;
+  background:
+    radial-gradient(ellipse 46% 38% at 50% 50%, rgba(229, 169, 82, 0.16) 0%, rgba(184, 123, 40, 0.05) 48%, transparent 74%),
+    linear-gradient(128deg, rgba(244, 211, 142, 0.09) 0%, rgba(229, 169, 82, 0.03) 34%, transparent 66%);
+  filter: blur(18px);
+  transition: opacity 0.8s ease, transform 0.9s var(--ease-out-expo);
+}
+
+#vinyl-curtain.is-launching .curtain-lamp-glow {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.curtain-acoustic-rings {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.acoustic-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(229, 169, 82, 0.08);
+  aspect-ratio: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.acoustic-ring--1 {
+  width: max(65vw, 560px);
+  border-color: rgba(244, 211, 142, 0.11);
+  animation: acoustic-drift 11s ease-in-out infinite;
+}
+
+.acoustic-ring--2 {
+  width: max(78vw, 720px);
+  border-color: rgba(229, 169, 82, 0.085);
+  border-style: dashed;
+  animation: acoustic-drift 15s ease-in-out infinite reverse;
+}
+
+.acoustic-ring--3 {
+  width: max(90vw, 880px);
+  border-color: rgba(229, 169, 82, 0.06);
+  animation: acoustic-drift 19s ease-in-out infinite;
+}
+
+@keyframes acoustic-drift {
+  0%, 100% {
+    transform: scale(0.985) rotate(0deg);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.02) rotate(6deg);
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------
+   外围暗房柔焦拍立得剪影群 (#intro-ambient-polaroids)
+   --------------------------------------------------------- */
+.intro-ambient-polaroids {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.ambient-polaroid {
+  position: absolute;
+  width: clamp(114px, 11.5vw, 166px);
+  padding: 8px 8px 22px;
+  border-radius: 5px;
+  background: linear-gradient(160deg, rgba(40, 34, 29, 0.92) 0%, rgba(21, 19, 18, 0.96) 100%);
+  border: 1px solid rgba(229, 169, 82, 0.22);
+  box-shadow:
+    0 20px 42px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(244, 211, 142, 0.12);
+  opacity: var(--base-opacity, 0.26);
+  transform:
+    translate3d(
+      calc(var(--parallax-x, 0px) * var(--depth, 1)),
+      calc(var(--parallax-y, 0px) * var(--depth, 1)),
+      0
+    )
+    rotate(var(--rot, 0deg));
+  transition:
+    transform 0.85s var(--ease-out-expo),
+    opacity 0.68s ease;
+  will-change: transform, opacity;
+}
+
+.ambient-polaroid-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #141210;
+}
+
+.ambient-polaroid-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.45) saturate(0.6) blur(1.2px);
+  transform: scale(1.04);
+}
+
+.ambient-polaroid--1 {
+  top: 10%;
+  left: 5%;
+  --rot: -10deg;
+  --depth: 0.95;
+  --base-opacity: 0.28;
+  --out-x: -90px;
+  --out-y: -60px;
+}
+
+.ambient-polaroid--2 {
+  top: 43%;
+  left: 3.5%;
+  --rot: 6deg;
+  --depth: 0.75;
+  --base-opacity: 0.22;
+  --out-x: -110px;
+  --out-y: 12px;
+}
+
+.ambient-polaroid--3 {
+  bottom: 10%;
+  left: 8%;
+  --rot: -5deg;
+  --depth: 1.1;
+  --base-opacity: 0.30;
+  --out-x: -85px;
+  --out-y: 72px;
+}
+
+.ambient-polaroid--4 {
+  top: 11%;
+  right: 6%;
+  --rot: 9deg;
+  --depth: 1.05;
+  --base-opacity: 0.27;
+  --out-x: 92px;
+  --out-y: -58px;
+}
+
+.ambient-polaroid--5 {
+  top: 44%;
+  right: 3.8%;
+  --rot: -7deg;
+  --depth: 0.8;
+  --base-opacity: 0.23;
+  --out-x: 110px;
+  --out-y: 8px;
+}
+
+.ambient-polaroid--6 {
+  bottom: 11%;
+  right: 8.5%;
+  --rot: 5deg;
+  --depth: 1.15;
+  --base-opacity: 0.31;
+  --out-x: 84px;
+  --out-y: 76px;
+}
+
+#vinyl-curtain.is-launching .ambient-polaroid,
+#vinyl-curtain.is-dismissed .ambient-polaroid {
+  opacity: 0;
+  transform:
+    translate3d(var(--out-x, 0px), var(--out-y, 0px), 0)
+    scale(1.2)
+    rotate(var(--rot, 0deg));
+}
+
+/* ---------------------------------------------------------
+   中央极简建筑感黑胶唱盘 (.turntable-plinth)
+   --------------------------------------------------------- */
+.curtain-inner {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.turntable-plinth {
+  position: relative;
+  width: clamp(420px, 56vh, 560px);
+  max-width: calc(100vw - 36px);
+  aspect-ratio: 1.18 / 1;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 22% 16%, rgba(229, 169, 82, 0.08) 0%, transparent 52%),
+    linear-gradient(148deg, #251E18 0%, #16151A 48%, #101116 100%);
+  border: 1px solid rgba(229, 169, 82, 0.28);
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.84),
+    0 0 60px rgba(229, 169, 82, 0.08),
+    inset 0 1px 0 rgba(244, 211, 142, 0.18),
+    inset 0 -2px 10px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s ease;
+}
+
+.turntable-plinth:hover {
+  box-shadow:
+    0 38px 86px rgba(0, 0, 0, 0.88),
+    0 0 72px rgba(229, 169, 82, 0.14),
+    inset 0 1px 0 rgba(244, 211, 142, 0.24),
+    inset 0 -2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.plinth-bevel {
+  position: absolute;
+  inset: 7px;
+  border-radius: 20px;
+  border: 1px solid rgba(244, 211, 142, 0.09);
+  pointer-events: none;
+}
+
+.plinth-led {
+  position: absolute;
+  bottom: 7.2%;
+  left: 5.2%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #F4D38E;
+  box-shadow: 0 0 8px 1px rgba(229, 169, 82, 0.85);
+  pointer-events: none;
+  animation: led-breathe 3s ease-in-out infinite;
+}
+
+@keyframes led-breathe {
+  0%, 100% {
+    opacity: 0.45;
+    box-shadow: 0 0 5px 1px rgba(229, 169, 82, 0.5);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 11px 2px rgba(244, 211, 142, 0.95);
+  }
+}
+
+.platter-stage {
+  position: absolute;
+  top: 50%;
+  left: 40.68%;
+  transform: translate(-50%, -50%);
+  height: 82%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.platter-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(16, 17, 22, 0.95) 66%, rgba(36, 31, 26, 0.65) 100%);
+  border: 1px solid rgba(229, 169, 82, 0.2);
+  box-shadow:
+    inset 0 2px 14px rgba(0, 0, 0, 0.88),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+/* 12 寸黑胶唱片 */
+.vinyl-disc {
+  position: relative;
+  width: 92%;
+  height: 92%;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #1F1F24 0%, #0C0D11 58%, #19191F 100%);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.88),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.06);
+  display: grid;
+  place-items: center;
+  transition: transform 0.38s var(--ease-out-expo), box-shadow 0.38s ease;
+}
+
+.turntable-plinth:hover .vinyl-disc:not(.is-spinning) {
+  transform: scale(1.012);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.92),
+    0 0 32px rgba(229, 169, 82, 0.16);
+}
+
+.vinyl-disc.is-spinning {
+  animation: spin-vinyl 4.2s linear infinite;
+}
+
+@keyframes spin-vinyl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 精密唱片纹路 */
+.vinyl-grooves {
+  position: absolute;
+  inset: 3.5%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.045) 0px,
+    rgba(255, 255, 255, 0.045) 1px,
+    transparent 1.5px,
+    transparent 4px
+  );
+  pointer-events: none;
+}
+
+/* 唱片动态光泽扫过 */
+.vinyl-sheen {
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 28deg,
+    transparent 0deg,
+    rgba(244, 211, 142, 0.16) 24deg,
+    transparent 58deg,
+    transparent 185deg,
+    rgba(244, 211, 142, 0.12) 212deg,
+    transparent 246deg
+  );
+  pointer-events: none;
+  animation: vinyl-sheen-glide 9s ease-in-out infinite alternate;
+}
+
+.vinyl-disc.is-spinning .vinyl-sheen {
+  animation: none;
+}
+
+@keyframes vinyl-sheen-glide {
+  0% { transform: rotate(-10deg); opacity: 0.72; }
+  100% { transform: rotate(14deg); opacity: 1; }
+}
+
+/* 极简几何无字唱片中心标 */
+.vinyl-label {
+  position: relative;
+  z-index: 2;
+  width: 38%;
+  height: 38%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #F4C879 0%, #D9953B 58%, #9A5E1A 100%);
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset 0 0 0 2px rgba(29, 20, 9, 0.22),
+    inset 0 1px 6px rgba(255, 244, 214, 0.35),
+    0 5px 14px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.vinyl-label-geo {
+  width: 88%;
+  height: 88%;
+  display: block;
+}
+
+.vinyl-spindle {
+  position: absolute;
+  width: 14%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFF2CF 0%, #D6A04B 55%, #6A4918 100%);
+  border: 1.5px solid rgba(29, 20, 9, 0.45);
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+/* ---------------------------------------------------------
+   光影交互提示第 3 层：弧形落针光轨指引 (.tonearm-drop-arc)
+   --------------------------------------------------------- */
+.tonearm-drop-arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 0.4s ease;
+}
+
+.drop-arc-pulse {
+  animation: drop-arc-flow 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.drop-arc-target {
+  animation: drop-target-pulse 2.4s ease-in-out infinite;
+}
+
+.turntable-plinth:hover .tonearm-drop-arc {
+  filter: drop-shadow(0 0 4px rgba(244, 211, 142, 0.55));
+}
+
+.turntable-plinth:has(.tonearm-assembly.is-dropped) .tonearm-drop-arc,
+#vinyl-curtain.is-launching .tonearm-drop-arc {
+  opacity: 0;
+}
+
+@keyframes drop-arc-flow {
+  0% {
+    stroke-dashoffset: 14;
+    opacity: 0.2;
+  }
+  45% {
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: -42;
+    opacity: 0.25;
+  }
+}
+
+@keyframes drop-target-pulse {
+  0%, 100% { opacity: 0.32; r: 1.2; }
+  50% { opacity: 0.92; r: 1.9; }
+}
+
+/* =========================================================
+   黄铜可动唱臂 (#intro-tonearm) + 3 层光影提示
+   ========================================================= */
+.tonearm-assembly {
+  position: absolute;
+  top: 13%;
+  right: 6.5%;
+  width: 14%;
+  height: 70%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  z-index: 5;
+}
+
+.tonearm-assembly:active {
+  cursor: grabbing;
+}
+
+.tonearm-rest {
+  position: absolute;
+  bottom: 16%;
+  right: 26%;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #443B32 0%, #1B1816 100%);
+  border: 1px solid rgba(229, 169, 82, 0.35);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.tonearm-pivot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #F5D693 0%, #B88332 70%, #6A4918 100%);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.7),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  display: grid;
+  place-items: center;
+}
+
+.pivot-screw {
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #282015;
+  border: 1px solid rgba(244, 211, 142, 0.32);
+}
+
+.tonearm-arm {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  width: 15%;
+  height: 82%;
+  transform-origin: 50% 0%;
+  transform: translateX(-50%) rotate(-6deg);
+  transition: transform 0.58s var(--ease-spring);
+}
+
+/* 悬浮磁吸邀请微倾 (~3.5°) */
+.turntable-plinth:hover .tonearm-assembly:not(.is-dropped):not(.is-dragging) .tonearm-arm,
+.tonearm-assembly:focus-visible:not(.is-dropped):not(.is-dragging) .tonearm-arm {
+  transform: translateX(-50%) rotate(-2.5deg);
+}
+
+.tonearm-assembly.is-dropped .tonearm-arm {
+  transform: translateX(-50%) rotate(28deg);
+}
+
+.tonearm-assembly.is-dragging .tonearm-arm {
+  transition: none;
+}
+
+.tonearm-counterweight {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240%;
+  height: 11%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #8B642A, #F0CB7D, #8B642A);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
+}
+
+.tonearm-rod {
+  position: relative;
+  width: 72%;
+  height: 86%;
+  margin: 0 auto;
+  border-radius: 4px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #9C7130, #F7DB9C 45%, #845D23);
+  box-shadow: 2px 5px 10px rgba(0, 0, 0, 0.48);
+}
+
+/* 光影交互提示第 2 层：唱臂黄铜流动高光 */
+.tonearm-glint {
+  position: absolute;
+  left: -35%;
+  right: -35%;
+  top: -28%;
+  height: 28%;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 250, 232, 0.85) 50%, transparent 100%);
+  transform: skewY(-18deg);
+  pointer-events: none;
+  animation: rod-shimmer 3.2s ease-in-out infinite;
+}
+
+.tonearm-assembly.is-dropped .tonearm-glint {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes rod-shimmer {
+  0%, 35% {
+    top: -30%;
+    opacity: 0;
+  }
+  48% {
+    opacity: 0.9;
+  }
+  78% {
+    top: 108%;
+    opacity: 0;
+  }
+  100% {
+    top: 108%;
+    opacity: 0;
+  }
+}
+
+.tonearm-headshell {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 215%;
+  height: 16%;
+  border-radius: 3px 3px 5px 5px;
+  background: linear-gradient(145deg, #2D313D, #14161C);
+  border: 1px solid rgba(229, 169, 82, 0.58);
+  transform: translateX(-50%) rotate(15deg);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.68);
+}
+
+.tonearm-stylus {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--accent-gold-soft);
+}
+
+/* 光影交互提示第 1 层：唱针尖呼吸光珠与双层涟漪 */
+.stylus-beacon {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.28s ease;
+}
+
+.stylus-bead {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FFF0C4;
+  box-shadow:
+    0 0 8px 2px rgba(244, 211, 142, 0.92),
+    0 0 18px 4px rgba(229, 169, 82, 0.55);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.turntable-plinth:hover .stylus-bead,
+.tonearm-assembly:hover .stylus-bead {
+  transform: scale(1.28);
+  box-shadow:
+    0 0 11px 3px rgba(255, 240, 196, 1),
+    0 0 24px 6px rgba(229, 169, 82, 0.78);
+}
+
+.stylus-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 211, 142, 0.72);
+  animation: stylus-ripple 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.stylus-ripple--delayed {
+  animation-delay: 1.2s;
+}
+
+@keyframes stylus-ripple {
+  0% {
+    transform: scale(0.32);
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.tonearm-assembly.is-dropped .stylus-beacon,
+.tonearm-assembly.is-dragging .stylus-beacon {
+  opacity: 0;
+}
+
+.tonearm-assembly.is-dropped .stylus-ripple,
+.tonearm-assembly.is-dragging .stylus-ripple {
+  animation: none;
+}
+
+/* ---------------------------------------------------------
+   右下角极简静音图标按钮 (#intro-skip-btn)
+   --------------------------------------------------------- */
+.btn-curtain-skip {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  right: 20px;
+  z-index: 8;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  border: 1px solid rgba(243, 239, 230, 0.2);
+  background: rgba(16, 18, 24, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0.32;
+  transition: opacity 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-curtain-skip:hover,
+.btn-curtain-skip:focus-visible {
+  opacity: 0.92;
+  color: var(--accent-gold-soft);
+  border-color: rgba(229, 169, 82, 0.52);
+  transform: scale(1.06);
+}
+
+/* =========================================================
+   底部悬浮迷你黑胶播放器 (.dock-player)
+   ========================================================= */
+.dock-player {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.mini-turntable {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  padding: 2px;
+  background: rgba(229, 169, 82, 0.16);
+  border: 1px solid rgba(229, 169, 82, 0.35);
+}
+
+.mini-vinyl {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at center, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at center, #181A20 0%, #0A0B0F 100%);
+  display: grid;
+  place-items: center;
+}
+
+.mini-vinyl.is-spinning {
+  animation: spin-vinyl 3.6s linear infinite;
+}
+
+.mini-vinyl-label {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--accent-amber);
+}
+
+.mini-vinyl-hole {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #0D0F14;
+}
+
+.track-meta {
+  min-width: 110px;
+  max-width: 195px;
+  flex: 1;
+}
+
+.track-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-artist {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 12 根实时音频律动条 */
+.audio-visualizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 24px;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+.viz-bar {
+  width: 3px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to top, var(--accent-amber-deep), var(--accent-gold-soft));
+  transform-origin: bottom center;
+  transition: height 0.09s ease-out, opacity 0.2s ease;
+  opacity: 0.72;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.icon-btn-play {
+  background: rgba(229, 169, 82, 0.2);
+  border: 1px solid rgba(229, 169, 82, 0.45);
+  color: var(--accent-gold-soft);
+}
+
+.icon-btn-play:hover {
+  background: var(--accent-amber);
+  color: #161108;
+  transform: scale(1.06);
+}
+
+/* 歌单弹出浮层 */
+.playlist-popover {
+  bottom: calc(100% + 14px);
+  left: 0;
+  width: min(320px, calc(100vw - 44px));
+  max-width: calc(100vw - 24px);
+  padding: 12px;
+}
+
+.popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.popover-sub {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--accent-amber);
+}
+
+.playlist-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.playlist-item-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  transition: background-color 0.18s ease;
+}
+
+.playlist-item-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.playlist-item-btn.is-playing {
+  background: rgba(229, 169, 82, 0.16);
+  color: var(--accent-gold-soft);
+}
+
+.playlist-item-title {
+  font-size: 0.82rem;
+  font-weight: 500;
+  display: block;
+}
+
+.playlist-item-artist {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1180px) {
+  .ambient-polaroid {
+    width: clamp(92px, 10vw, 138px);
+  }
+
+  .ambient-polaroid--1 { left: 2%; }
+  .ambient-polaroid--2 { left: 1.5%; }
+  .ambient-polaroid--3 { left: 2.5%; }
+  .ambient-polaroid--4 { right: 2%; }
+  .ambient-polaroid--5 { right: 1.5%; }
+  .ambient-polaroid--6 { right: 2.5%; }
+}
+
+@media (max-width: 768px) {
+  .turntable-plinth {
+    width: min(84vw, 340px);
+    border-radius: 20px;
+  }
+
+  .plinth-bevel {
+    inset: 5px;
+    border-radius: 16px;
+  }
+
+  .dock-player {
+    gap: 8px;
+  }
+
+  .mini-turntable {
+    width: 36px;
+    height: 36px;
+  }
+
+  .audio-visualizer {
+    display: none;
+  }
+
+  .track-meta {
+    min-width: 0;
+    max-width: none;
+    flex: 1;
+  }
+
+  .track-title {
+    font-size: 0.8rem;
+  }
+
+  .track-artist {
+    font-size: 0.68rem;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .playlist-popover {
+    left: 0;
+    right: auto;
+    bottom: calc(100% + 12px);
+    width: min(320px, calc(100vw - 40px));
+    max-width: calc(100vw - 24px);
+  }
+}
+
+@media (max-width: 640px) {
+  .acoustic-ring--1 { width: 82vw; }
+  .acoustic-ring--2 { width: 102vw; }
+  .acoustic-ring--3 { width: 122vw; }
+
+  .ambient-polaroid {
+    width: clamp(82px, 23vw, 108px);
+    padding: 5px 5px 15px;
+  }
+
+  .ambient-polaroid--1 {
+    top: max(18px, env(safe-area-inset-top));
+    left: 16px;
+    --rot: -12deg;
+  }
+
+  .ambient-polaroid--2 {
+    top: auto;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    left: 18px;
+    --rot: 8deg;
+  }
+
+  .ambient-polaroid--3 {
+    top: max(22px, env(safe-area-inset-top));
+    bottom: auto;
+    left: auto;
+    right: 16px;
+    --rot: 10deg;
+  }
+
+  .ambient-polaroid--4 {
+    top: auto;
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    right: 18px;
+    --rot: -9deg;
+  }
+
+  .ambient-polaroid--5,
+  .ambient-polaroid--6 {
+    display: none;
+  }
+}

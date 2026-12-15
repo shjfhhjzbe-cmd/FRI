@@ -1,0 +1,401 @@
+/* =========================================================
+   3D Gallery Viewport, Orbital Ring, Helix Tower, Polaroid Desk & Flip Cards
+   ========================================================= */
+
+#gallery-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  perspective: 1350px;
+  perspective-origin: 50% 48%;
+  touch-action: none;
+  cursor: grab;
+}
+
+#gallery-viewport.is-panning {
+  cursor: grabbing;
+}
+
+body.mode-desk #gallery-viewport {
+  perspective: none;
+  cursor: default;
+}
+
+#gallery-scene {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+body.mode-desk #gallery-scene {
+  transform-style: flat;
+}
+
+/* =========================================================
+   拍立得照片卡片 (.photo-card)
+   ========================================================= */
+.photo-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 224px;
+  padding: 11px 11px 16px;
+  background: var(--paper-ivory);
+  color: var(--ink-charcoal);
+  border-radius: 4px;
+  box-shadow: var(--shadow-polaroid);
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  will-change: transform, opacity;
+  transition: box-shadow 0.25s ease, filter 0.25s ease, opacity 0.35s ease;
+  cursor: pointer;
+}
+
+/* 卡片顶部半透明和纸胶带装饰 */
+.photo-card::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.6deg);
+  width: 68px;
+  height: 19px;
+  background: rgba(229, 169, 82, 0.36);
+  border-left: 1px dashed rgba(255, 255, 255, 0.28);
+  border-right: 1px dashed rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+}
+
+.photo-card:hover {
+  box-shadow:
+    0 22px 46px rgba(0, 0, 0, 0.72),
+    0 0 0 2px rgba(229, 169, 82, 0.85),
+    0 0 26px rgba(229, 169, 82, 0.28);
+}
+
+.photo-card.is-filtered-out {
+  opacity: 0.12 !important;
+  filter: grayscale(0.85) blur(1px);
+  pointer-events: none;
+}
+
+.photo-card.is-dimmed {
+  opacity: 0.26 !important;
+  filter: saturate(0.45);
+}
+
+/* 拍立得桌面自由拖拽态 */
+body.mode-desk .photo-card {
+  top: 0;
+  left: 0;
+  touch-action: none;
+  cursor: grab;
+  transition: box-shadow 0.22s ease, opacity 0.3s ease;
+}
+
+body.mode-desk .photo-card.is-dragging {
+  cursor: grabbing;
+  box-shadow: var(--shadow-polaroid-lifted);
+  transition: none;
+}
+
+.photo-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #1C1A17;
+}
+
+.photo-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.photo-year-badge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(13, 15, 20, 0.72);
+  color: var(--accent-gold-soft);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  backdrop-filter: blur(4px);
+}
+
+.photo-card-footer {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.photo-card-title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-charcoal);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.photo-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.photo-card-tag {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(36, 33, 30, 0.08);
+  color: var(--ink-charcoal);
+  font-size: 0.66rem;
+}
+
+/* =========================================================
+   螺旋时光塔右侧年份定位刻度条 (#helix-scrubber)
+   ========================================================= */
+.helix-scrubber {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--z-hud);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: var(--radius-lg);
+  background: var(--glass-surface);
+  border: var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-soft);
+}
+
+.scrubber-year-btn {
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.scrubber-year-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.scrubber-year-btn.is-active {
+  background: rgba(229, 169, 82, 0.24);
+  color: var(--accent-gold-soft);
+  border: 1px solid rgba(229, 169, 82, 0.52);
+}
+
+/* =========================================================
+   自由拍立得桌面工具栏 (#desk-toolbar)
+   ========================================================= */
+.desk-toolbar {
+  position: fixed;
+  top: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-hud);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-surface);
+  border: var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-soft);
+}
+
+.toolbar-chip {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(243, 239, 230, 0.14);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.toolbar-chip:hover {
+  background: rgba(229, 169, 82, 0.2);
+  border-color: rgba(229, 169, 82, 0.45);
+  color: var(--accent-gold-soft);
+}
+
+/* =========================================================
+   底部上方：视图模式分段控制器 (#mode-switcher) & 提示语
+   ========================================================= */
+.mode-switcher {
+  position: fixed;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-hud);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-surface);
+  border: var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-soft);
+}
+
+.mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  transition: all 0.22s var(--ease-out-expo);
+}
+
+.mode-btn:hover {
+  color: var(--text-primary);
+}
+
+.mode-btn.is-active {
+  background: linear-gradient(135deg, rgba(229, 169, 82, 0.28), rgba(229, 169, 82, 0.14));
+  color: var(--accent-gold-soft);
+  border: 1px solid rgba(229, 169, 82, 0.46);
+}
+
+.stage-hint {
+  position: fixed;
+  bottom: 140px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  z-index: 20;
+  max-width: calc(100vw - 28px);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(13, 15, 20, 0.56);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+/* =========================================================
+   移动端适配
+   ========================================================= */
+@media (max-width: 900px) {
+  .mode-switcher {
+    bottom: max(132px, calc(124px + env(safe-area-inset-bottom)));
+    max-width: calc(100vw - 20px);
+  }
+
+  .stage-hint {
+    bottom: max(176px, calc(168px + env(safe-area-inset-bottom)));
+  }
+
+  .desk-toolbar {
+    top: max(114px, calc(106px + env(safe-area-inset-top)));
+    max-width: calc(100vw - 20px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .desk-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .photo-card {
+    width: 174px;
+    padding: 8px 8px 12px;
+  }
+
+  .photo-card-title {
+    font-size: 0.88rem;
+  }
+
+  .helix-scrubber {
+    right: max(8px, env(safe-area-inset-right));
+    padding: 6px 5px;
+    max-height: 46dvh;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .helix-scrubber::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrubber-year-btn {
+    padding: 4px 7px;
+    font-size: 0.68rem;
+  }
+
+  .desk-toolbar {
+    top: max(94px, calc(86px + env(safe-area-inset-top)));
+  }
+
+  .mode-switcher {
+    bottom: max(130px, calc(122px + env(safe-area-inset-bottom)));
+  }
+
+  .mode-btn {
+    padding: 5px 11px;
+    font-size: 0.74rem;
+  }
+
+  .stage-hint {
+    display: block;
+    bottom: max(172px, calc(164px + env(safe-area-inset-bottom)));
+    max-width: calc(100vw - 24px);
+    padding: 4px 10px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .photo-card {
+    width: 150px;
+  }
+
+  .desk-toolbar {
+    top: max(94px, calc(86px + env(safe-area-inset-top)));
+    gap: 6px;
+    padding: 5px 8px;
+  }
+
+  .toolbar-chip {
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0F14">
+  <meta name="description" content="SIDE A · 挚友时光唱片馆 — 献给老友的暗夜黑胶与拍立得时光档案，收录属于我们的每一轨青春纪念。">
+
+  <!-- Open Graph (微信 / QQ 分享卡片) -->
+  <meta property="og:title" content="SIDE A · 挚友时光唱片馆">
+  <meta property="og:description" content="请落针播放属于我们的青春唱片：3D 记忆星轨、双面明信片与隐藏刮刮乐彩蛋。">
+  <meta property="og:type" content="website">
+
+  <title>SIDE A · 挚友时光唱片馆</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2312141a' stroke='%23e5a952' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e5a952' stroke-opacity='.25' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23e5a952'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%2312141a'/%3E%3C/svg%3E">
+
+  <!-- 优雅字体加载（若离线或受限环境自动无缝回退本地字体） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap">
+
+  <!-- 设计系统样式表（严格按依赖顺序加载） -->
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/vinyl-stage.css">
+  <link rel="stylesheet" href="./css/gallery-modes.css">
+  <link rel="stylesheet" href="./css/modals-eggs.css">
+</head>
+<body class="is-curtain-active mode-ring">
+  <!-- 暗房暖光氛围层 + 星尘粒子画布 -->
+  <div id="ambient-bg" aria-hidden="true">
+    <div class="ambient-spotlight"></div>
+    <div class="ambient-grain"></div>
+    <canvas id="ambient-particles-canvas"></canvas>
+  </div>
+
+  <!-- 开场仪式：极简无字黑胶落针幕布 -->
+  <section id="vinyl-curtain" role="dialog" aria-modal="true" aria-label="黑胶唱片开场">
+    <div class="curtain-atmosphere" aria-hidden="true">
+      <div class="curtain-lamp-glow"></div>
+      <div class="curtain-acoustic-rings">
+        <span class="acoustic-ring acoustic-ring--1"></span>
+        <span class="acoustic-ring acoustic-ring--2"></span>
+        <span class="acoustic-ring acoustic-ring--3"></span>
+      </div>
+    </div>
+
+    <!-- 外围暗房柔焦拍立得剪影群 -->
+    <div id="intro-ambient-polaroids" class="intro-ambient-polaroids" aria-hidden="true"></div>
+
+    <div class="curtain-inner">
+      <div id="intro-turntable" class="turntable-plinth">
+        <span class="plinth-bevel" aria-hidden="true"></span>
+        <span class="plinth-led" aria-hidden="true"></span>
+
+        <div class="platter-stage">
+          <div class="platter-ring" aria-hidden="true"></div>
+          <button id="intro-vinyl" type="button" class="vinyl-disc" aria-label="点击黑胶唱片落针播放">
+            <span class="vinyl-grooves" aria-hidden="true"></span>
+            <span class="vinyl-sheen" aria-hidden="true"></span>
+            <span class="vinyl-label" aria-hidden="true">
+              <svg class="vinyl-label-geo" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <circle cx="60" cy="60" r="54" stroke="rgba(29,20,9,0.22)" stroke-width="0.9"/>
+                <circle cx="60" cy="60" r="44" stroke="rgba(29,20,9,0.18)" stroke-width="0.6" stroke-dasharray="2 3"/>
+                <circle cx="60" cy="60" r="24" stroke="rgba(244,211,142,0.45)" stroke-width="0.8"/>
+                <line x1="60" y1="6" x2="60" y2="14" stroke="rgba(29,20,9,0.34)" stroke-width="1"/>
+                <line x1="60" y1="106" x2="60" y2="114" stroke="rgba(29,20,9,0.34)" stroke-width="1"/>
+                <line x1="6" y1="60" x2="14" y2="60" stroke="rgba(29,20,9,0.34)" stroke-width="1"/>
+                <line x1="106" y1="60" x2="114" y2="60" stroke="rgba(29,20,9,0.34)" stroke-width="1"/>
+              </svg>
+              <span class="vinyl-spindle"></span>
+            </span>
+          </button>
+        </div>
+
+        <!-- 弧形落针光轨指引 -->
+        <svg class="tonearm-drop-arc" viewBox="0 0 118 100" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="drop-arc-grad" x1="108" y1="76" x2="74" y2="69" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F4D38E" stop-opacity="0.12"/>
+              <stop offset="55%" stop-color="#F4D38E" stop-opacity="0.62"/>
+              <stop offset="100%" stop-color="#E5A952" stop-opacity="0.9"/>
+            </linearGradient>
+          </defs>
+          <path class="drop-arc-track" d="M 107 76 A 57 57 0 0 1 75 70" stroke="rgba(244,211,142,0.22)" stroke-width="0.7" stroke-dasharray="2.1 2.4" stroke-linecap="round"/>
+          <path class="drop-arc-pulse" d="M 107 76 A 57 57 0 0 1 75 70" stroke="url(#drop-arc-grad)" stroke-width="1.15" stroke-dasharray="10 42" stroke-linecap="round"/>
+          <circle class="drop-arc-target" cx="75" cy="70" r="1.5" fill="#F4D38E"/>
+        </svg>
+
+        <!-- 可动黄铜唱臂（支持点击或拖拽落盘） -->
+        <div id="intro-tonearm" class="tonearm-assembly" role="slider" tabindex="0" aria-label="唱臂控制，点击或拖动唱针落到唱片上" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+          <div class="tonearm-rest" aria-hidden="true"></div>
+          <div class="tonearm-pivot">
+            <span class="pivot-screw"></span>
+          </div>
+          <div class="tonearm-arm">
+            <div class="tonearm-counterweight"></div>
+            <div class="tonearm-rod">
+              <span class="tonearm-glint" aria-hidden="true"></span>
+            </div>
+            <div class="tonearm-headshell">
+              <span class="tonearm-stylus"></span>
+              <span class="stylus-beacon" aria-hidden="true">
+                <span class="stylus-ripple"></span>
+                <span class="stylus-ripple stylus-ripple--delayed"></span>
+                <span class="stylus-bead"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button id="intro-skip-btn" type="button" class="btn-curtain-skip" aria-label="静音直接进入" title="静音进入">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="22" y1="9" x2="16" y2="15"/>
+        <line x1="16" y1="9" x2="22" y2="15"/>
+      </svg>
+    </button>
+  </section>
+
+  <!-- 顶部极简状态与筛选栏 -->
+  <header id="top-bar">
+    <div class="top-brand">
+      <h1 id="site-title">SIDE A · 挚友时光唱片馆</h1>
+      <p id="site-subtitle">致我们未完待续的青春 B 面</p>
+    </div>
+
+    <div class="top-telemetry">
+      <button id="timer-toggle-btn" type="button" class="timer-pill" aria-expanded="false" aria-controls="milestone-popover">
+        <span class="timer-dot" aria-hidden="true"></span>
+        <span id="friendship-timer" class="mono-tabular">已相识 -- 年 -- 天 -- 时 -- 分 -- 秒</span>
+        <span class="timer-chevron" aria-hidden="true">▾</span>
+      </button>
+
+      <div id="milestone-popover" class="glass-popover milestone-popover" hidden>
+        <div class="popover-kicker">NEXT MILESTONE</div>
+        <div id="milestone-title" class="milestone-title">相识周年纪念</div>
+        <div id="milestone-countdown" class="milestone-countdown mono-tabular">计算中...</div>
+      </div>
+    </div>
+
+    <nav id="tag-filter-bar" class="tag-filter-bar" aria-label="回忆分类筛选">
+      <!-- 由 main.js 根据 memories.config.js 动态渲染筛选胶囊 -->
+    </nav>
+  </header>
+
+  <!-- 主照片舞台 -->
+  <main id="main-stage">
+    <div id="gallery-viewport" tabindex="0" aria-label="3D 回忆画廊舞台，支持拖拽、滚轮或滑动浏览">
+      <div id="gallery-scene">
+        <!-- 照片拍立得卡片由 stage-3d.js 动态注入 -->
+      </div>
+    </div>
+
+    <!-- 螺旋时光塔右侧年份定位条（仅 helix 模式显示） -->
+    <aside id="helix-scrubber" class="helix-scrubber" hidden aria-label="年份时间轴定位">
+      <!-- 由 stage-3d.js 动态生成年份刻度 -->
+    </aside>
+
+    <!-- 自由拍立得桌面工具栏（仅 desk 模式显示） -->
+    <div id="desk-toolbar" class="desk-toolbar" hidden>
+      <button id="desk-shuffle-btn" type="button" class="toolbar-chip">自然打散</button>
+      <button id="desk-tidy-btn" type="button" class="toolbar-chip">按时间铺平</button>
+      <button id="desk-reset-btn" type="button" class="toolbar-chip">重置视角</button>
+    </div>
+
+    <!-- 舞台模式切换分段控制器 -->
+    <div id="mode-switcher" class="mode-switcher" role="tablist" aria-label="画廊视图模式">
+      <button type="button" class="mode-btn is-active" data-mode="ring" role="tab" aria-selected="true">
+        <span class="mode-icon" aria-hidden="true">◎</span>
+        <span>3D 星轨</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="helix" role="tab" aria-selected="false">
+        <span class="mode-icon" aria-hidden="true">⧗</span>
+        <span>螺旋时光塔</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="desk" role="tab" aria-selected="false">
+        <span class="mode-icon" aria-hidden="true">❐</span>
+        <span>拍立得桌面</span>
+      </button>
+    </div>
+
+    <p id="stage-hint" class="stage-hint" aria-live="polite">左右拖拽旋转星轨 · 滚轮缩放景深 · 点击拍立得翻看背面故事</p>
+  </main>
+
+  <!-- 底部悬浮音乐与彩蛋控制坞 -->
+  <footer id="floating-dock">
+    <!-- 左区：迷你黑胶播放器 -->
+    <div class="dock-player">
+      <div id="mini-turntable" class="mini-turntable">
+        <div id="mini-vinyl" class="mini-vinyl" aria-hidden="true">
+          <span class="mini-vinyl-label"></span>
+          <span class="mini-vinyl-hole"></span>
+        </div>
+      </div>
+
+      <div class="track-meta">
+        <div id="track-title" class="track-title">准备放音...</div>
+        <div id="track-artist" class="track-artist">Side A Lo-Fi</div>
+      </div>
+
+      <div id="audio-visualizer" class="audio-visualizer" aria-hidden="true">
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+      </div>
+
+      <div class="player-controls">
+        <button id="btn-prev-track" type="button" class="icon-btn" aria-label="上一首" title="上一首">⏮</button>
+        <button id="btn-play-pause" type="button" class="icon-btn icon-btn-play" aria-label="播放或暂停" title="播放 / 暂停">▶</button>
+        <button id="btn-next-track" type="button" class="icon-btn" aria-label="下一首" title="下一首">⏭</button>
+        <button id="btn-playlist" type="button" class="icon-btn" aria-label="打开歌单" title="歌单" aria-expanded="false" aria-controls="playlist-popover">☰</button>
+      </div>
+
+      <div id="playlist-popover" class="glass-popover playlist-popover" hidden>
+        <div class="popover-header">
+          <span>黑胶曲目单</span>
+          <span class="popover-sub">SIDE A · BGM</span>
+        </div>
+        <ul id="playlist-list" class="playlist-list"></ul>
+      </div>
+    </div>
+
+    <div class="dock-divider" aria-hidden="true"></div>
+
+    <!-- 右区：4 大互动彩蛋入口 -->
+    <nav class="dock-eggs" aria-label="互动彩蛋">
+      <button id="btn-egg-gacha" type="button" class="egg-btn" title="随机抽取一张记忆盲盒">
+        <span class="egg-icon" aria-hidden="true">🎲</span>
+        <span class="egg-label">回忆盲盒</span>
+      </button>
+
+      <button id="btn-egg-scratch" type="button" class="egg-btn" title="刮开隐藏绝版黑历史">
+        <span class="egg-icon" aria-hidden="true">🪙</span>
+        <span class="egg-label">刮刮乐</span>
+        <span id="scratch-badge" class="egg-badge" hidden>NEW</span>
+      </button>
+
+      <button id="btn-egg-letter" type="button" class="egg-btn" title="回答默契暗号开启秘密长信">
+        <span class="egg-icon" aria-hidden="true">💌</span>
+        <span class="egg-label">默契长信</span>
+        <span id="letter-badge" class="egg-badge" hidden>1</span>
+      </button>
+
+      <button id="btn-egg-notes" type="button" class="egg-btn" title="在时光墙贴上一张便利贴">
+        <span class="egg-icon" aria-hidden="true">📝</span>
+        <span class="egg-label">便利贴墙</span>
+        <span id="notes-badge" class="egg-badge" hidden>4</span>
+      </button>
+    </nav>
+  </footer>
+
+  <!-- =========================================================
+       5 个原生 <dialog> 聚焦弹窗
+       ========================================================= -->
+
+  <!-- 1. 照片聚焦与 3D 双面翻转弹窗 -->
+  <dialog id="photo-viewer-dialog" class="modal-dialog viewer-dialog" aria-labelledby="viewer-front-title">
+    <div class="viewer-shell">
+      <div class="viewer-topbar">
+        <span id="viewer-index-badge" class="mono-tabular viewer-index-badge">01 / 20</span>
+        <button id="viewer-close-btn" type="button" class="modal-close-btn" aria-label="关闭照片详情">✕</button>
+      </div>
+
+      <div class="viewer-stage-row">
+        <button id="viewer-prev-btn" type="button" class="viewer-nav-btn" aria-label="上一张照片 (←)">‹</button>
+
+        <div id="viewer-flip-card" class="viewer-flip-card">
+          <div class="flip-card-inner">
+            <!-- 拍立得正面 -->
+            <div class="flip-face flip-front polaroid-paper">
+              <div class="polaroid-tape" aria-hidden="true"></div>
+              <div class="viewer-photo-frame">
+                <img id="viewer-front-img" src="" alt="回忆照片">
+                <span id="viewer-front-year" class="viewer-year-tag mono-tabular">2022</span>
+              </div>
+              <div class="viewer-front-caption">
+                <div class="viewer-caption-meta">
+                  <span id="viewer-front-tag" class="viewer-tag-chip">初遇</span>
+                  <button id="viewer-flip-btn" type="button" class="btn-flip-cue">翻转看背面 ↻</button>
+                </div>
+                <h2 id="viewer-front-title" class="viewer-front-title">照片标题</h2>
+              </div>
+            </div>
+
+            <!-- 明信片背面 -->
+            <div class="flip-face flip-back postcard-paper">
+              <div class="postcard-header">
+                <div class="postcard-postmark">
+                  <span id="viewer-back-date" class="mono-tabular">2022.09.18</span>
+                  <span class="postmark-sep">·</span>
+                  <span id="viewer-back-location">学校后街夜市</span>
+                </div>
+                <button id="viewer-back-flip-btn" type="button" class="btn-flip-cue">回到正面 ↺</button>
+              </div>
+
+              <div class="postcard-body">
+                <p id="viewer-back-story" class="postcard-story"></p>
+                <div id="viewer-stamped-marks" class="stamped-marks" aria-label="已盖下的印章"></div>
+              </div>
+
+              <div class="postcard-footer">
+                <div class="stamp-rack-label">盖个记忆印章（自动保存）：</div>
+                <div id="viewer-stamp-rack" class="stamp-rack"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="viewer-next-btn" type="button" class="viewer-nav-btn" aria-label="下一张照片 (→)">›</button>
+      </div>
+
+      <p class="viewer-kbd-hint">快捷键：<kbd>←</kbd> <kbd>→</kbd> 切图 · <kbd>Space</kbd> 翻转正背面 · <kbd>Esc</kbd> 关闭</p>
+    </div>
+  </dialog>
+
+  <!-- 2. 随机回忆盲盒弹窗 -->
+  <dialog id="gacha-dialog" class="modal-dialog gacha-dialog" aria-labelledby="gacha-title">
+    <div class="modal-panel gacha-panel">
+      <header class="modal-header">
+        <div>
+          <span class="modal-kicker">MEMORY GACHA</span>
+          <h2 id="gacha-title" class="modal-title">随机回忆盲盒</h2>
+        </div>
+        <button id="gacha-close-btn" type="button" class="modal-close-btn" aria-label="关闭盲盒弹窗">✕</button>
+      </header>
+
+      <div id="gacha-stage" class="gacha-stage">
+        <div id="gacha-card-slot" class="gacha-card-slot"></div>
+      </div>
+
+      <p id="gacha-status-text" class="gacha-status-text">正在洗牌中，优先抽取还未细看的回忆...</p>
+
+      <div class="modal-actions-row">
+        <button id="gacha-inspect-btn" type="button" class="btn-brass-primary">翻看当时故事</button>
+        <button id="gacha-again-btn" type="button" class="btn-glass-secondary">再抽一次 🎲</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 3. 刮刮乐隐藏彩蛋弹窗 -->
+  <dialog id="scratch-dialog" class="modal-dialog scratch-dialog" aria-labelledby="scratch-modal-title">
+    <div class="modal-panel scratch-panel">
+      <header class="modal-header">
+        <div>
+          <span class="modal-kicker">SECRET SCRATCH-OFF</span>
+          <h2 id="scratch-modal-title" class="modal-title">绝版彩蛋刮刮乐</h2>
+        </div>
+        <button id="scratch-close-btn" type="button" class="modal-close-btn" aria-label="关闭刮刮乐弹窗">✕</button>
+      </header>
+
+      <div id="scratch-tabs" class="scratch-tabs" role="tablist" aria-label="切换刮刮乐卡片"></div>
+      <p id="scratch-hint-text" class="scratch-hint-text">用手指或鼠标涂抹香槟金涂层，刮开 52% 即解锁！</p>
+
+      <div id="scratch-card-frame" class="scratch-card-frame">
+        <img id="scratch-secret-img" src="" alt="隐藏彩蛋照片">
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+
+      <div class="scratch-progress-row">
+        <div class="scratch-progress-track">
+          <div id="scratch-progress-fill" class="scratch-progress-fill" style="width: 0%;"></div>
+        </div>
+        <span id="scratch-progress-text" class="mono-tabular scratch-progress-text">0%</span>
+      </div>
+
+      <div id="scratch-caption-box" class="scratch-caption-box" hidden>
+        <h3 id="scratch-secret-title" class="scratch-secret-title"></h3>
+        <p id="scratch-secret-caption" class="scratch-secret-caption"></p>
+      </div>
+
+      <div class="modal-actions-row">
+        <button id="scratch-reset-btn" type="button" class="btn-glass-secondary">重新涂上再玩</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 4. 默契密码信封与烟花长信弹窗 -->
+  <dialog id="letter-dialog" class="modal-dialog letter-dialog" aria-labelledby="letter-modal-title">
+    <div class="modal-panel letter-panel">
+      <header class="modal-header">
+        <div>
+          <span class="modal-kicker">SECRET ENVELOPE</span>
+          <h2 id="letter-modal-title" class="modal-title">火漆封口的默契长信</h2>
+        </div>
+        <button id="letter-close-btn" type="button" class="modal-close-btn" aria-label="关闭信封弹窗">✕</button>
+      </header>
+
+      <div id="envelope-scene" class="envelope-scene">
+        <div class="envelope-body">
+          <div class="envelope-back"></div>
+          <div id="envelope-flap" class="envelope-flap"></div>
+          <div class="envelope-pocket"></div>
+          <button id="wax-seal-btn" type="button" class="wax-seal-btn" aria-label="点击火漆印鉴回答暗号拆信">
+            <span class="wax-seal-crest">A</span>
+            <span class="wax-seal-caption">拆封</span>
+          </button>
+        </div>
+        <p class="envelope-tip">点击暗金火漆印，通过默契暗号即可拆开这封信</p>
+      </div>
+
+      <!-- 默契问答区 -->
+      <section id="quiz-panel" class="quiz-panel" hidden>
+        <p id="quiz-question-text" class="quiz-question-text"></p>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div class="quiz-assist-row">
+          <button id="quiz-hint-btn" type="button" class="btn-text-hint">偷偷给个提示</button>
+          <span id="quiz-feedback" class="quiz-feedback" aria-live="polite"></span>
+        </div>
+        <p id="quiz-hint-text" class="quiz-hint-text" hidden></p>
+      </section>
+
+      <!-- 拆封后展出的复古信纸 -->
+      <article id="letter-paper-panel" class="letter-paper-panel" hidden>
+        <div class="letter-paper-inner">
+          <h3 id="letter-title" class="letter-title"></h3>
+          <div id="letter-body" class="letter-body"></div>
+          <p id="letter-signature" class="letter-signature"></p>
+        </div>
+        <div class="modal-actions-row">
+          <button id="letter-replay-fx-btn" type="button" class="btn-brass-primary">再放一次烟花 🎆</button>
+        </div>
+      </article>
+    </div>
+  </dialog>
+
+  <!-- 5. 互动便利贴留言墙弹窗 -->
+  <dialog id="notes-dialog" class="modal-dialog notes-dialog" aria-labelledby="notes-modal-title">
+    <div class="modal-panel notes-panel">
+      <header class="modal-header">
+        <div>
+          <span class="modal-kicker">STICKY NOTES BOARD</span>
+          <h2 id="notes-modal-title" class="modal-title">互动便利贴留言墙</h2>
+        </div>
+        <div class="notes-header-actions">
+          <button id="note-composer-toggle" type="button" class="btn-brass-primary btn-sm">+ 贴一张便签</button>
+          <button id="notes-export-btn" type="button" class="btn-glass-secondary btn-sm">一键复制留言</button>
+          <button id="notes-close-btn" type="button" class="modal-close-btn" aria-label="关闭便利贴墙">✕</button>
+        </div>
+      </header>
+
+      <!-- 新建便签表单抽屉 -->
+      <form id="note-composer" class="note-composer" hidden>
+        <div class="composer-row">
+          <label class="composer-field">
+            <span>你的署名</span>
+            <input id="note-author-input" type="text" maxlength="16" placeholder="比如：你的损友" required>
+          </label>
+          <div class="composer-field">
+            <span>选择便签纸色</span>
+            <div id="note-color-picker" class="picker-row" role="radiogroup" aria-label="便签颜色"></div>
+          </div>
+          <div class="composer-field">
+            <span>情绪贴纸</span>
+            <div id="note-sticker-picker" class="picker-row" role="radiogroup" aria-label="情绪贴纸"></div>
+          </div>
+        </div>
+        <label class="composer-field composer-textarea-wrap">
+          <span>想留下的话</span>
+          <textarea id="note-text-input" rows="2" maxlength="140" placeholder="写点只有我们懂的话、或者吐槽一句..." required></textarea>
+        </label>
+        <div class="composer-actions">
+          <button id="note-submit-btn" type="submit" class="btn-brass-primary btn-sm">钉上留言墙</button>
+        </div>
+      </form>
+
+      <!-- 自由拖拽便利贴画板 -->
+      <div id="notes-board" class="notes-board" aria-label="可拖拽便利贴墙，按住便签可自由移动位置"></div>
+    </div>
+  </dialog>
+
+  <!-- 6. 隐形后台复位与调试控制台 (#admin-dialog) -->
+  <dialog id="admin-dialog" class="modal-dialog admin-dialog" aria-labelledby="admin-modal-title">
+    <div class="modal-panel admin-panel">
+      <header class="modal-header">
+        <div>
+          <span class="modal-kicker">STEALTH CONSOLE · 管理员控制台</span>
+          <h2 id="admin-modal-title" class="modal-title">互动状态检查与一键复位</h2>
+        </div>
+        <button id="admin-close-btn" type="button" class="modal-close-btn" aria-label="关闭控制台">✕</button>
+      </header>
+
+      <div class="admin-stats-grid" aria-label="当前本地互动状态统计">
+        <div class="admin-stat-tile">
+          <span class="admin-stat-label">刮刮乐进度</span>
+          <strong id="admin-stat-scratch" class="admin-stat-value mono-tabular">0 / 2</strong>
+        </div>
+        <div class="admin-stat-tile">
+          <span class="admin-stat-label">密码信状态</span>
+          <strong id="admin-stat-letter" class="admin-stat-value">未拆封</strong>
+        </div>
+        <div class="admin-stat-tile">
+          <span class="admin-stat-label">照片盖章数</span>
+          <strong id="admin-stat-stamps" class="admin-stat-value mono-tabular">0 枚</strong>
+        </div>
+        <div class="admin-stat-tile">
+          <span class="admin-stat-label">便利贴条数</span>
+          <strong id="admin-stat-notes" class="admin-stat-value mono-tabular">4 条</strong>
+        </div>
+      </div>
+
+      <p id="admin-feedback" class="admin-feedback" aria-live="polite" hidden></p>
+
+      <div class="admin-primary-reset">
+        <button id="admin-reset-all-btn" type="button" class="btn-admin-danger-primary">↺ 一键复位全部互动状态</button>
+      </div>
+
+      <div class="admin-section-label">单项精准复位</div>
+      <div class="admin-action-grid">
+        <button id="admin-reset-curtain-btn" type="button" class="btn-glass-secondary btn-sm admin-action-btn">仅重回黑胶开场</button>
+        <button id="admin-reset-scratch-btn" type="button" class="btn-glass-secondary btn-sm admin-action-btn">仅重涂刮刮乐</button>
+        <button id="admin-reset-letter-btn" type="button" class="btn-glass-secondary btn-sm admin-action-btn">仅重锁密码信</button>
+        <button id="admin-reset-stamps-notes-btn" type="button" class="btn-glass-secondary btn-sm admin-action-btn">仅清盖章与便签</button>
+      </div>
+
+      <div class="admin-section-label">管理员预览与导出</div>
+      <div class="admin-utility-row">
+        <button id="admin-unlock-all-btn" type="button" class="btn-brass-primary btn-sm admin-utility-btn">🔓 一键全解锁预览</button>
+        <button id="admin-export-notes-btn" type="button" class="btn-glass-secondary btn-sm admin-utility-btn">📋 导出朋友留言</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 仅在 ?admin=1 或 #admin 时显示的极简黄铜管理员浮标 -->
+  <button id="admin-trigger-btn" type="button" class="admin-trigger-btn" hidden aria-label="打开管理控制台" title="管理控制台 (Alt+Shift+A)">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="7.5" cy="15.5" r="4.5"/>
+      <path d="m21 2-9.6 9.6"/>
+      <path d="m15.5 7.5 3 3L22 7l-3-3"/>
+    </svg>
+  </button>
+
+  <!-- 长按 2.5s 触发后台的细金进度圆环 -->
+  <div id="admin-press-ring" class="admin-press-ring" hidden aria-hidden="true">
+    <svg viewBox="0 0 48 48">
+      <circle class="press-ring-track" cx="24" cy="24" r="20"/>
+      <circle class="press-ring-fill" cx="24" cy="24" r="20"/>
+    </svg>
+  </div>
+
+  <!-- 全屏烟花与纸屑特效层 -->
+  <canvas id="fx-fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- 轻量 Toast 提示区 -->
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <!-- 应用脚本（经典顺序加载，兼容直接双击 file:// 打开与线上部署） -->
+  <script defer src="./js/memories.config.js"></script>
+  <script defer src="./js/demo-assets.js"></script>
+  <script defer src="./js/audio-engine.js"></script>
+  <script defer src="./js/stage-3d.js"></script>
+  <script defer src="./js/card-viewer.js"></script>
+  <script defer src="./js/easter-eggs.js"></script>
+  <script defer src="./js/main.js"></script>
+</body>
+</html>

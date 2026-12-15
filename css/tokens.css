@@ -1,0 +1,77 @@
+/* =========================================================
+   Design System Tokens — Midnight Vinyl Lounge × Tactile Polaroid Studio
+   ========================================================= */
+
+:root {
+  /* 背景与聚光灯层次 */
+  --bg-obsidian: #0D0F14;
+  --bg-surface-elevated: #151821;
+  --bg-spotlight: radial-gradient(circle at 50% 35%, #1E1915 0%, #0D0F14 72%);
+
+  /* 暖金与黄铜高光 */
+  --accent-amber: #E5A952;
+  --accent-amber-deep: #B87B28;
+  --accent-gold-soft: #F4D38E;
+  --accent-amber-glow: rgba(229, 169, 82, 0.28);
+
+  /* 文本与墨色（严格确保对比度 >= 4.5:1 / 纸面 >= 10:1） */
+  --text-primary: #F3EFE6;
+  --text-secondary: #B9B2A6;
+  --text-muted: #8E877D;
+
+  /* 拍立得相纸与明信片墨色 */
+  --paper-ivory: #F7F3EB;
+  --paper-warm: #EFE8DA;
+  --ink-charcoal: #24211E;
+  --ink-muted: #6E665E;
+
+  /* 磨砂玻璃表层 */
+  --glass-surface: rgba(20, 22, 29, 0.78);
+  --glass-surface-strong: rgba(18, 20, 27, 0.90);
+  --glass-border: 1px solid rgba(229, 169, 82, 0.22);
+  --glass-border-strong: 1px solid rgba(229, 169, 82, 0.42);
+
+  /* 莫兰迪哑光便利贴五色 */
+  --note-sand: #EFE3B8;
+  --note-peach: #ECC6B0;
+  --note-sage: #B8C9B9;
+  --note-mist: #B9CAD8;
+  --note-lavender: #D1C4D9;
+
+  /* 状态与徽章色 */
+  --status-success: #79C79B;
+  --status-danger: #E57373;
+  --wax-burgundy: #7D222B;
+  --wax-burgundy-dark: #4B1117;
+
+  /* 字体家族 */
+  --font-serif: "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-hand: "LXGW WenKai", "Kaiti SC", "STKaiti", cursive, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 圆角与描边 */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* 阴影层级 */
+  --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --shadow-polaroid: 0 14px 32px rgba(4, 6, 10, 0.56), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-polaroid-lifted: 0 26px 52px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(229, 169, 82, 0.36);
+  --shadow-brass-glow: 0 0 24px rgba(229, 169, 82, 0.22);
+
+  /* 动效缓动曲线 */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.46, 0.64, 1);
+
+  /* Z-index 层级 */
+  --z-ambient: 0;
+  --z-stage: 10;
+  --z-hud: 30;
+  --z-popover: 45;
+  --z-curtain: 60;
+  --z-fx: 80;
+  --z-toast: 95;
+}
